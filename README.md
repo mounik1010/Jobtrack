@@ -207,28 +207,23 @@ Open `http://localhost:5173` in your browser. Vite proxies `/api/*` requests to 
 
 ---
 
-## Deploying to GitHub Pages
+## Deploying to GitHub Pages (Deploy from a Branch)
 
 GitHub Pages hosts **static frontend files only** (`client/dist`), so the Express backend (`server/`) must be hosted separately (for example on Render, Railway, or Fly.io) and connected to MongoDB Atlas.
 
 1. **Deploy the backend (`JobTrack/server`)** with `MONGO_URI` (and optionally `CLIENT_ORIGIN=https://<your-username>.github.io`) configured in your host's environment variables.
-2. **Initialize and push `JobTrack` to GitHub** (on branch `main`):
-   ```bash
-   cd JobTrack
-   git init
-   git add .
-   git commit -m "Initial JobTrack MERN application"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
+2. **Set the backend API URL for the frontend build** in `JobTrack/client/.env`:
+   ```env
+   VITE_API_URL=https://<your-backend-host>/api
    ```
-3. **Configure GitHub Repository Variable**:
-   - Open your GitHub repository -> **Settings** -> **Secrets and variables** -> **Actions** -> **Variables** -> **New repository variable**.
-   - Name: `VITE_API_URL`
-   - Value: `https://<your-backend-host>/api`
-4. **Enable GitHub Pages**:
-   - Go to **Settings** -> **Pages** -> **Build and deployment** -> **Source** -> select **GitHub Actions**.
-   - The included workflow (`.github/workflows/deploy-pages.yml`) automatically builds `client/dist` with relative asset paths (`base: './'`) and deploys it on every push to `main`.
+3. **Build and publish the `gh-pages` branch** (from `JobTrack/client`):
+   ```bash
+   npm run deploy
+   ```
+   This builds `client/dist` with relative asset paths (`base: './'`) and pushes the compiled static bundle to the `gh-pages` branch.
+4. **Enable GitHub Pages from the branch**:
+   - Open your GitHub repository -> **Settings** -> **Pages** -> **Build and deployment** -> **Source** -> select **Deploy from a branch**.
+   - Under **Branch**, choose **`gh-pages`** and **`/ (root)`**, then click **Save**.
 
 ---
 
