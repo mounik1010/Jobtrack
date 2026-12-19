@@ -228,11 +228,9 @@ GitHub Pages hosts **static frontend files only** (`client/dist`), so the Expres
 ---
 
 ## Screenshots
+Application screenshots demonstrating the JobTrack interface and its features are available in the Screenshots folder.
 
-> Add screenshots of your running JobTrack dashboard here before publishing:
-> - Dashboard overview (statistics cards, chart, and table)
-> - Add / Edit Application modal
-> - Status History vertical timeline modal
+Please refer to this folder for the dashboard, add application and status info views.
 
 ---
 
